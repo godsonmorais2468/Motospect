@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" class="booting" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f6fc" />
+    <meta name="description" content="Motospect — Inspect · Verify · Report" />
+    <title>Motospect · Vehicle Inspection Platform</title>
+  </head>
+  <body>
+    <!-- Shown from the first byte on every load, then lifted like a shutter once the app is ready. -->
+    <style>
+      #boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; pointer-events: none; }
+      #boot i { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--c-canvas, #f3f6fc); transition: transform 0.55s cubic-bezier(0.76, 0, 0.18, 1); }
+      #boot i:first-child { top: 0; }
+      #boot i:nth-child(2) { bottom: 0; }
+      #boot div { position: relative; text-align: center; font: 700 22px/1 system-ui, sans-serif; letter-spacing: -0.01em; color: var(--c-ink, #101b3c); transition: opacity 0.2s; }
+      #boot div span { color: var(--brand-primary, #1455d9); }
+      #boot b { display: block; width: 160px; height: 4px; margin: 16px auto 0; overflow: hidden; border-radius: 4px; background: var(--c-line, #e3eaf5); }
+      #boot b::after { content: ''; display: block; width: 45%; height: 100%; border-radius: 4px; background: var(--brand-primary, #1455d9); animation: boot-run 0.9s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
+      @keyframes boot-run { from { transform: translateX(-110%); } to { transform: translateX(250%); } }
+      #boot.out i:first-child { transform: translateY(-102%); }
+      #boot.out i:nth-child(2) { transform: translateY(102%); }
+      #boot.out div { opacity: 0; }
+    </style>
+    <script>
+      // The chosen app colour, before anything is painted (see src/store/themeStore.ts).
+      ;(function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem('autovera.colour'))
+          if (!saved || saved.id === 'blue') return
+          var root = document.documentElement
+          root.setAttribute('data-accent', saved.id)
+          root.style.setProperty('--brand-primary', saved.primary)
+          root.style.setProperty('--brand-accent', saved.accent)
+        } catch (e) {}
+      })()
+    </script>
+    <div id="boot" aria-hidden="true"><i></i><i></i><div>Moto<span>spect</span><b></b></div></div>
+    <script>
+      // The intro covers the screen itself, so no shutter in front of it (same rule as showIntro in App.tsx).
+      ;(function () {
+        var query = new URLSearchParams(location.search)
+        var seen = false
+        try {
+          seen = sessionStorage.getItem('autovera.splash') === 'seen'
+        } catch (e) {}
+        if (query.has('splash') || (!seen && !query.has('nosplash') && location.pathname.indexOf('/reports/') !== 0)) document.getElementById('boot').remove()
+      })()
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

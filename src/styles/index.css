@@ -1,0 +1,593 @@
+@import 'tailwindcss';
+
+/*
+ * Motospect design system: light, white and soft blue. Primary blue for actions and active
+ * states, deep navy for headings, soft pastel tints for status and statistics, 12–18 px corners
+ * and gentle shadows instead of heavy borders.
+ */
+@theme inline {
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 18px;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Inter Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-weight-extrabold: 700;
+  --font-weight-bold: 650;
+
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-card: var(--c-card);
+  --color-elevated: var(--c-elevated);
+  --color-field: var(--c-field);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-subtle: var(--c-subtle);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-2: var(--c-accent-2);
+  --color-accent-2-soft: var(--c-accent-2-soft);
+  --color-ok: var(--c-ok);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-warn: var(--c-warn);
+  --color-warn-soft: var(--c-warn-soft);
+  --color-danger: var(--c-danger);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-violet: var(--c-violet);
+  --color-violet-soft: var(--c-violet-soft);
+  --color-info: var(--c-info);
+  --color-info-soft: var(--c-info-soft);
+  --color-navy: var(--c-navy);
+  --color-navy-2: var(--c-navy-2);
+  /* tints and shades of the app colour, for washes and gradients */
+  --color-brand-50: var(--b-50);
+  --color-brand-100: var(--b-100);
+  --color-brand-200: var(--b-200);
+  --color-brand-300: var(--b-300);
+  --color-brand-400: var(--b-400);
+  --color-brand-700: var(--b-700);
+
+  /* "chrome" surfaces (bars, heroes) and highlight tiles */
+  --color-chrome: var(--c-chrome);
+  --color-chrome-2: var(--c-chrome-2);
+  --color-chrome-3: var(--c-chrome-3);
+  --color-chrome-ink: var(--c-chrome-ink);
+  --color-chrome-muted: var(--c-chrome-muted);
+  --color-chrome-line: var(--c-line);
+  --color-pop: var(--c-pop);
+  --color-pop-ink: var(--c-pop-ink);
+  --color-pop-text: var(--c-pop-text);
+  --color-marker: var(--c-marker);
+
+  --shadow-card: var(--s-card);
+  --shadow-pop: var(--s-pop);
+  --shadow-glow: 0 0 0 1px color-mix(in srgb, var(--c-accent) 24%, transparent), 0 10px 26px -12px color-mix(in srgb, var(--c-accent) 50%, transparent);
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+/* Staggered entrance for page sections and list rows. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ripple {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0.4; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* The app colour. The palette button overrides these two on <html>. */
+:root {
+  --brand-primary: #1455d9;
+  --brand-accent: #2675f5;
+  --c-navy: #101b3c;
+  --c-navy-2: #1a2850;
+}
+
+:root,
+.theme-light,
+.theme-dark,
+.tokens-light {
+  color-scheme: light;
+  --b-50: color-mix(in srgb, var(--brand-accent) 4%, #fff);
+  --b-100: color-mix(in srgb, var(--brand-accent) 9%, #fff);
+  --b-200: color-mix(in srgb, var(--brand-accent) 17%, #fff);
+  --b-300: color-mix(in srgb, var(--brand-accent) 40%, #fff);
+  --b-400: color-mix(in srgb, var(--brand-accent) 72%, #fff);
+  --b-700: color-mix(in srgb, var(--brand-primary) 82%, #000);
+
+  --c-canvas: #f3f6fc;
+  --c-surface: #f8faff;
+  --c-card: #ffffff;
+  --c-elevated: #eef3fb;
+  --c-field: #ffffff;
+  --c-ink: #101b3c;
+  --c-muted: #48557a;
+  --c-subtle: #6b7899;
+  --c-line: #e3eaf5;
+  --c-line-strong: #cdd8ea;
+  --c-accent: var(--brand-primary);
+  --c-accent-ink: #1149bd;
+  --c-accent-soft: #e8f0ff;
+  --c-accent-2: var(--brand-accent);
+  --c-accent-2-soft: #eaf2ff;
+  --c-ok: #128a5a;
+  --c-ok-soft: #e4f7ef;
+  --c-warn: #b86e05;
+  --c-warn-soft: #fff0e8;
+  --c-danger: #d94848;
+  --c-danger-soft: #fdecec;
+  --c-violet: #6a48d8;
+  --c-violet-soft: #f0ecff;
+  --c-info: #2f6fe0;
+  --c-info-soft: #e8f0ff;
+
+  --c-chrome: #ffffff;
+  --c-chrome-2: #f8faff;
+  --c-chrome-3: #eef3fb;
+  --c-chrome-ink: #101b3c;
+  --c-chrome-muted: #6b7899;
+  --c-pop: #e8f0ff;
+  --c-pop-ink: #1149bd;
+  --c-pop-text: #1455d9;
+  --c-marker: #1455d9;
+  --c-cyan: #2f6fe0;
+
+  --s-card: 0 1px 2px rgba(16, 27, 60, 0.04), 0 10px 28px -18px rgba(20, 60, 140, 0.22);
+  --s-hover: 0 2px 4px rgba(16, 27, 60, 0.04), 0 22px 44px -22px rgba(20, 70, 170, 0.32);
+  --s-pop: 0 28px 70px -24px rgba(16, 27, 60, 0.32), 0 0 0 1px rgba(16, 27, 60, 0.06);
+}
+
+/*
+ * Another app colour (the palette button): the neutrals and tints are mixed from it too, so the
+ * whole app changes and not only its buttons. The Motospect blue keeps the exact values above.
+ */
+html[data-accent] {
+  --c-navy: color-mix(in srgb, var(--brand-primary) 28%, #0b0d14);
+  --c-navy-2: color-mix(in srgb, var(--brand-primary) 42%, #10131d);
+}
+html[data-accent],
+html[data-accent] .theme-light,
+html[data-accent] .theme-dark,
+html[data-accent] .tokens-light {
+  --c-canvas: color-mix(in srgb, var(--brand-primary) 4%, #f5f6f8);
+  --c-surface: color-mix(in srgb, var(--brand-primary) 2%, #fbfbfc);
+  --c-elevated: color-mix(in srgb, var(--brand-primary) 6%, #f0f1f4);
+  --c-ink: color-mix(in srgb, var(--brand-primary) 22%, #0f1119);
+  --c-muted: color-mix(in srgb, var(--brand-primary) 22%, #4c5160);
+  --c-subtle: color-mix(in srgb, var(--brand-primary) 20%, #6f7482);
+  --c-line: color-mix(in srgb, var(--brand-primary) 8%, #e9eaee);
+  --c-line-strong: color-mix(in srgb, var(--brand-primary) 15%, #d3d6de);
+  --c-accent-ink: color-mix(in srgb, var(--brand-primary) 84%, #000);
+  --c-accent-soft: color-mix(in srgb, var(--brand-accent) 11%, #fff);
+  --c-accent-2-soft: color-mix(in srgb, var(--brand-accent) 8%, #fff);
+  --c-info: var(--brand-accent);
+  --c-info-soft: color-mix(in srgb, var(--brand-accent) 11%, #fff);
+  --c-chrome-2: var(--c-surface);
+  --c-chrome-3: var(--c-elevated);
+  --c-chrome-ink: var(--c-ink);
+  --c-chrome-muted: var(--c-subtle);
+  --c-pop: var(--c-accent-soft);
+  --c-pop-ink: var(--c-accent-ink);
+  --c-pop-text: var(--brand-primary);
+  --c-marker: var(--brand-primary);
+  --c-cyan: var(--brand-accent);
+}
+
+.theme-light,
+.theme-dark {
+  background-color: var(--c-canvas);
+  /* soft daylight across the canvas */
+  background-image:
+    radial-gradient(80% 60% at 100% 0%, color-mix(in srgb, var(--brand-accent) 8%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, color-mix(in srgb, var(--brand-primary) 5%, transparent), transparent 70%);
+  background-attachment: fixed;
+  color: var(--c-ink);
+}
+
+/* Status colours on solid fills stay readable. */
+.bg-warn.text-white {
+  color: #3a2300;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    background: var(--c-canvas);
+    color: var(--c-ink);
+  }
+  #root {
+    min-height: 100dvh;
+    /* Page slides never cause a sideways scrollbar; clip (not hidden) keeps sticky headers working. */
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.022em;
+    color: var(--c-ink);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--brand-primary) 18%, transparent);
+  }
+}
+
+@layer components {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  /*
+   * The Motospect card: shaped like a car body (two tight corners, two sweeping ones) with a
+   * headlight strip on its top edge that stretches across when the card is hovered.
+   */
+  .card {
+    position: relative;
+    background: var(--c-card);
+    border: 1px solid color-mix(in srgb, var(--c-line) 80%, transparent);
+    border-radius: 12px 30px 12px 30px;
+    box-shadow: var(--s-card);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: -1px;
+    left: 22px;
+    width: 42px;
+    height: 3px;
+    border-radius: 0 0 6px 6px;
+    background: linear-gradient(90deg, var(--brand-primary), var(--b-400));
+    pointer-events: none;
+    transition: width 450ms var(--ease-out-soft);
+  }
+  .card-hover {
+    transition: border-color 200ms var(--ease-out-soft), transform 200ms var(--ease-out-soft), box-shadow 200ms var(--ease-out-soft);
+  }
+  @media (hover: hover) {
+    .card-hover:hover {
+      border-color: color-mix(in srgb, var(--brand-primary) 22%, var(--c-line));
+      transform: translateY(-2px);
+      box-shadow: var(--s-hover);
+    }
+  }
+  /* A headlight beam passes over cards that can be clicked. */
+  .card-hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--brand-accent) 16%, transparent) 50%, transparent 62%) no-repeat;
+    background-size: 260% 100%;
+    background-position: 160% 0;
+  }
+  @media (hover: hover) {
+    .card-hover:hover::before {
+      width: calc(100% - 64px);
+    }
+    .card-hover:hover::after {
+      background-position: -60% 0;
+      transition: background-position 800ms var(--ease-out-soft);
+    }
+  }
+  .card-hover:active {
+    transform: scale(0.985);
+  }
+
+  /* Drawing-board grid behind the head of template cards. */
+  .blueprint {
+    background-image:
+      linear-gradient(to bottom, transparent 0, var(--c-card) 130px),
+      linear-gradient(color-mix(in srgb, var(--brand-primary) 9%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--brand-primary) 9%, transparent) 1px, transparent 1px);
+    background-size: 100% 100%, 20px 20px, 20px 20px;
+  }
+  /* Strip of road with a dashed centre line. */
+  .road {
+    background-color: var(--c-navy);
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.6) 55%, transparent 0);
+    background-size: 22px 2px;
+    background-position: 6px 62%;
+    background-repeat: repeat-x;
+  }
+  /* A tyre around an icon: tread ring that rolls while its card or button is hovered. */
+  .tyre {
+    position: relative;
+    isolation: isolate;
+  }
+  .tyre::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 999px;
+    border: 3px dashed color-mix(in srgb, var(--brand-primary) 30%, transparent);
+    pointer-events: none;
+    transition: transform 700ms var(--ease-out-soft), border-color 200ms;
+  }
+  @media (hover: hover) {
+    .group:hover .tyre::after,
+    .card:hover > div:first-child .tyre::after {
+      transform: rotate(180deg);
+      border-color: color-mix(in srgb, var(--brand-primary) 65%, transparent);
+    }
+  }
+  /* Tyre print thrown where something is tapped. */
+  .tyre-ring {
+    position: fixed;
+    z-index: 9999;
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+    border-radius: 999px;
+    border: 5px dashed color-mix(in srgb, var(--brand-accent) 75%, transparent);
+    pointer-events: none;
+    animation: tyre-ring 520ms var(--ease-out-soft) forwards;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-subtle);
+  }
+  .hero-wash {
+    background: linear-gradient(120deg, #ffffff 0%, var(--b-50) 45%, var(--b-200) 100%);
+  }
+  .brand-gradient {
+    background-image: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-accent) 100%);
+  }
+  .text-gradient {
+    background-image: linear-gradient(100deg, var(--brand-primary) 0%, var(--brand-accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-ink {
+    color: var(--c-ink);
+  }
+  /* Small blue marker in front of page labels. */
+  .hazard {
+    background: var(--c-marker);
+    border-radius: 999px;
+  }
+  /* Highlight surface: white with a soft blue wash (heroes, panels, toasts). */
+  .chrome {
+    background-color: #ffffff;
+    background-image: linear-gradient(135deg, var(--b-100) 0%, rgba(255, 255, 255, 0) 55%);
+    color: var(--c-ink);
+  }
+  .glass,
+  .glass-light {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--c-line);
+    box-shadow: 0 10px 26px -18px rgba(20, 60, 140, 0.35);
+  }
+  .ring-gradient {
+    position: relative;
+    box-shadow: inset 0 0 0 1px var(--c-line-strong);
+  }
+  .grain::after {
+    content: none;
+  }
+  /* Deep blue promotional surface. */
+  .promo-blue {
+    background-color: var(--b-700);
+    background-image: linear-gradient(140deg, var(--brand-primary) 0%, color-mix(in srgb, var(--brand-primary) 60%, var(--c-navy)) 52%, var(--c-navy) 100%);
+    color: #ffffff;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--c-elevated) 0%, var(--b-50) 50%, var(--c-elevated) 100%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: 10px;
+  }
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-line-strong) transparent;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .ticket-tear {
+    border-left: 2px dashed var(--c-line-strong);
+  }
+  .dot-bg {
+    background-image: radial-gradient(color-mix(in srgb, var(--c-accent) 14%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .safe-bottom {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  /*
+   * Motion: each page's sections rise in one after another, list rows likewise.
+   * Fill mode "backwards" leaves no transform behind, so sticky/fixed children keep working.
+   */
+  .page-stagger > * > :not(.fixed):not(.sticky):not([data-no-stagger]),
+  .stagger > :not(.fixed):not(.sticky) {
+    animation: rise 420ms var(--ease-out-soft) backwards;
+  }
+  /* Held while the refresh curtain is down, so the entrance is seen as it lifts. */
+  .booting .page-stagger *,
+  .booting .stagger * {
+    animation-play-state: paused !important;
+  }
+  .page-stagger > * > :nth-child(1), .stagger > :nth-child(1) { animation-delay: 20ms; }
+  .page-stagger > * > :nth-child(2), .stagger > :nth-child(2) { animation-delay: 60ms; }
+  .page-stagger > * > :nth-child(3), .stagger > :nth-child(3) { animation-delay: 100ms; }
+  .page-stagger > * > :nth-child(4), .stagger > :nth-child(4) { animation-delay: 135ms; }
+  .page-stagger > * > :nth-child(5), .stagger > :nth-child(5) { animation-delay: 165ms; }
+  .page-stagger > * > :nth-child(6), .stagger > :nth-child(6) { animation-delay: 190ms; }
+  .page-stagger > * > :nth-child(7), .stagger > :nth-child(7) { animation-delay: 210ms; }
+  .page-stagger > * > :nth-child(n + 8), .stagger > :nth-child(n + 8) { animation-delay: 225ms; }
+
+  .ripple-host {
+    position: fixed;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9999;
+  }
+  .ripple-wave {
+    position: absolute;
+    border-radius: 9999px;
+    animation: ripple 560ms var(--ease-out-soft) forwards;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(72, 85, 122, 0.22);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(72, 85, 122, 0.36);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Splash intro: only transform and opacity are animated, which is cheap on weak devices. */
+@keyframes splash-tool {
+  from { opacity: 0; transform: translate(-32px, -32px) scale(0.2); }
+  to { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); }
+}
+@keyframes splash-still {
+  from { opacity: 0; transform: translateX(14%); }
+  to { opacity: 1; transform: none; }
+}
+.splash-tool { animation: splash-tool 0.55s cubic-bezier(0.3, 1.35, 0.55, 1) both; }
+.splash-wordmark { animation: rise 0.5s cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+.splash-still { animation: splash-still 0.6s cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+
+/*
+ * Changing page: the whole screen fades out into the canvas colour and the next one fades in.
+ * The old picture is nearly gone before the new one shows, so text never ghosts over text.
+ * Opacity is the only thing that changes.
+ */
+::view-transition {
+  background: var(--c-canvas);
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-fill-mode: both;
+}
+::view-transition-old(root) {
+  animation: screen-fade-out 160ms cubic-bezier(0.4, 0, 0.7, 1) both;
+}
+::view-transition-new(root) {
+  animation: screen-fade-in 260ms cubic-bezier(0.3, 0, 0.2, 1) 120ms both;
+}
+@keyframes screen-fade-out {
+  to { opacity: 0; }
+}
+@keyframes screen-fade-in {
+  from { opacity: 0; }
+}
+
+/* A page that arrived that way is complete as it appears: its rows do not rise afterwards. */
+.no-rise .stagger > * {
+  animation: none !important;
+}
+
+/* Coming back to the window (ReturnEffect.tsx). */
+.screen-unveil {
+  animation: screen-unveil 320ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.screen-unveil > * {
+  animation: screen-unveil-mark 320ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes screen-unveil {
+  0%, 15% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes screen-unveil-mark {
+  to { transform: scale(1.5); }
+}
+.screen-sweep {
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--brand-accent) 26%, transparent) 55%, rgba(255, 255, 255, 0.55) 68%, transparent 82%);
+  animation: screen-sweep 450ms cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+@keyframes screen-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(210%); }
+}
+
+@keyframes tyre-ring {
+  from { opacity: 0.9; transform: scale(0.3) rotate(0deg); }
+  to { opacity: 0; transform: scale(1.35) rotate(200deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ripple-host,
+  .tyre-ring,
+  .screen-sweep {
+    display: none;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
