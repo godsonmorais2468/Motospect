@@ -155,8 +155,11 @@ export function InspectionTable({ rows, photos, onOpen, actions, audience, showI
               <div className="truncate text-sm font-semibold text-ink">
                 {s.booking.vehicle.make} {s.booking.vehicle.model}
               </div>
-              <div className="tnum truncate text-xs text-subtle">
-                {s.booking.vehicle.registration} · {formatDate(s.booking.appointmentDate, { day: 'numeric', month: 'short' })}, {formatTime(s.booking.appointmentTime)}
+              <div className="tnum text-xs leading-snug text-subtle">
+                {s.booking.vehicle.registration} ·{' '}
+                <span className="whitespace-nowrap">
+                  {formatDate(s.booking.appointmentDate, { day: 'numeric', month: 'short' })}, {formatTime(s.booking.appointmentTime)}
+                </span>
               </div>
               <div className="mt-1.5 flex items-center gap-2">
                 <StatusBadge status={s.inspection.status} audience={audience} size="sm" />

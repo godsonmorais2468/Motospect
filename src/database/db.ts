@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { CAR_CATEGORY, DEFAULT_CATEGORIES } from '@/data/defaultCategories'
 import { LUXURY_SWAP } from '@/data/luxury'
+import { RENAMED_PEOPLE } from '@/data/people'
 import { snapshotOf } from '@/services/templateService'
 import type {
   AppSettings,
@@ -112,6 +113,15 @@ export class MotospectDB extends Dexie {
         if (next.make === 'Ducati' && b.vehicle.fuel === 'electric' && untouched.has(b.id)) Object.assign(b.vehicle, { fuel: 'petrol', transmission: 'manual' })
         Object.assign(b.vehicle, next)
       })
+    })
+    // v6 — the demo admin and inspector carry new names: the accounts, and every record that
+    // shows who acted (history, comments, publisher, booking creator).
+    this.version(6).upgrade(async (tx) => {
+      for (const name of ['users', 'inspectors', 'bookings', 'statusHistory', 'reviewComments', 'reportMetadata']) {
+        await tx.table(name).toCollection().modify((row: Record<string, unknown>) => {
+          for (const [key, value] of Object.entries(row)) if (typeof value === 'string' && value in RENAMED_PEOPLE) row[key] = RENAMED_PEOPLE[value]
+        })
+      }
     })
   }
 }

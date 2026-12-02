@@ -49,7 +49,7 @@ const chance = (p: number) => rand() < p
 
 /* ---------- reference data ---------- */
 const INSPECTORS: Omit<Inspector, 'joinedAt'>[] = [
-  { id: 'ins_arjun', name: 'Arjun Menon', email: 'inspector@motospect.demo', phone: '+91 98470 21842', employeeId: 'MS-INS-1042', city: 'Kochi', status: 'active', photo: null },
+  { id: 'ins_arjun', name: 'Unnikrishnan M G', email: 'inspector@motospect.demo', phone: '+91 98470 21842', employeeId: 'MS-INS-1042', city: 'Kochi', status: 'active', photo: null },
   { id: 'ins_rahul', name: 'Rahul Nair', email: 'rahul.nair@motospect.demo', phone: '+91 98950 33017', employeeId: 'MS-INS-1043', city: 'Kochi', status: 'active', photo: null },
   { id: 'ins_priya', name: 'Priya Sharma', email: 'priya.sharma@motospect.demo', phone: '+91 97456 70221', employeeId: 'MS-INS-1051', city: 'Thrissur', status: 'active', photo: null },
   { id: 'ins_faizal', name: 'Faizal Rahman', email: 'faizal.rahman@motospect.demo', phone: '+91 96330 18490', employeeId: 'MS-INS-1058', city: 'Kozhikode', status: 'active', photo: null },
@@ -346,7 +346,7 @@ function buildInspection(spec: Spec, index: number, today: Date): Built {
     categoryId: CATEGORY_ID[categoryKey],
     notes: index % 4 === 0 ? 'Customer prefers a call 30 minutes before arrival. Vehicle parked in basement level B1.' : index % 5 === 1 ? 'Pre-purchase inspection for a dealer stock vehicle. Collect service invoices if available.' : '',
     createdAt,
-    createdBy: 'Nikhil Varma',
+    createdBy: 'Marshal Garage',
   }
 
   const regCode = v.reg.slice(0, 4)
@@ -376,7 +376,7 @@ function buildInspection(spec: Spec, index: number, today: Date): Built {
   }
 
   const history: StatusHistoryEntry[] = [
-    { id: `hist_${id}_0`, inspectionId: id, from: null, to: 'assigned', byName: 'Nikhil Varma', byRole: 'admin', at: createdAt, note: 'Booking created and inspector assigned' },
+    { id: `hist_${id}_0`, inspectionId: id, from: null, to: 'assigned', byName: 'Marshal Garage', byRole: 'admin', at: createdAt, note: 'Booking created and inspector assigned' },
   ]
   const built: Built = { booking, inspection, items: [], damage: [], tyres: [], photos: [], history, comments: [] }
   if (status === 'assigned') return built
@@ -551,8 +551,8 @@ function buildInspection(spec: Spec, index: number, today: Date): Built {
     inspection.sentBackComment = comment
     inspection.sentBackSections = ['exterior', 'engine']
     inspection.updatedAt = sentAt
-    history.push({ id: `hist_${id}_3`, inspectionId: id, from: 'submitted', to: 'sent_back', byName: 'Nikhil Varma', byRole: 'admin', at: sentAt, note: comment })
-    built.comments.push({ id: `cmt_${id}_0`, inspectionId: id, target: 'general', text: comment, authorName: 'Nikhil Varma', round: 1, createdAt: sentAt })
+    history.push({ id: `hist_${id}_3`, inspectionId: id, from: 'submitted', to: 'sent_back', byName: 'Marshal Garage', byRole: 'admin', at: sentAt, note: comment })
+    built.comments.push({ id: `cmt_${id}_0`, inspectionId: id, target: 'general', text: comment, authorName: 'Marshal Garage', round: 1, createdAt: sentAt })
     const engItem = built.items.find((r) => r.itemId === 'eng-noise')
     if (engItem) engItem.adminComment = 'Please confirm whether the noise persists once the engine is warm.'
   }
@@ -562,8 +562,8 @@ function buildInspection(spec: Spec, index: number, today: Date): Built {
     inspection.approvedAt = approvedAt
     inspection.adminSummary = ADMIN_SUMMARY[quality]
     inspection.updatedAt = approvedAt
-    history.push({ id: `hist_${id}_3`, inspectionId: id, from: 'submitted', to: 'approved', byName: 'Nikhil Varma', byRole: 'admin', at: approvedAt, note: 'Inspection approved and report published' })
-    built.report = { id, reportId, publishedAt: approvedAt, publishedBy: 'Nikhil Varma', version: 1 }
+    history.push({ id: `hist_${id}_3`, inspectionId: id, from: 'submitted', to: 'approved', byName: 'Marshal Garage', byRole: 'admin', at: approvedAt, note: 'Inspection approved and report published' })
+    built.report = { id, reportId, publishedAt: approvedAt, publishedBy: 'Marshal Garage', version: 1 }
   }
   return built
 }
@@ -576,7 +576,7 @@ export async function seedDatabase() {
   today.setHours(0, 0, 0, 0)
   const joined = addDays(today, -400).toISOString()
   const users: User[] = [
-    { id: 'usr_admin', email: 'admin@motospect.demo', password: 'Admin@123', name: 'Nikhil Varma', role: 'admin', title: 'Operations Manager', createdAt: joined },
+    { id: 'usr_admin', email: 'admin@motospect.demo', password: 'Admin@123', name: 'Marshal Garage', role: 'admin', title: 'Operations Manager', createdAt: joined },
     ...INSPECTORS.map((i) => ({
       id: `usr_${i.id}`,
       email: i.email,

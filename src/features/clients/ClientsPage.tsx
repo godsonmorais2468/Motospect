@@ -117,7 +117,7 @@ export default function ClientsPage() {
           <div className="border-b border-line p-4 sm:p-5">
             <div className="relative max-w-md">
               <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-subtle" />
-              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, phone, plate or area" className="h-11 pl-10" aria-label="Search clients" />
+              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name, phone, plate or area" className="h-11 pl-10" aria-label="Search clients" />
             </div>
           </div>
           {!list ? (

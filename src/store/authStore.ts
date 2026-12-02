@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { RENAMED_PEOPLE } from '@/data/people'
 import { authenticate } from '@/services/authService'
 import type { Session } from '@/types'
 
@@ -9,8 +10,8 @@ function readSession(): Session | null {
     const raw = localStorage.getItem(KEY) ?? sessionStorage.getItem(KEY)
     if (!raw) return null
     const session = JSON.parse(raw) as Session
-    // signed in before the app was called Motospect
-    return { ...session, email: session.email.replace(/@autovera\.demo$/, '@motospect.demo') }
+    // signed in before the app was called Motospect, or before the demo people were renamed
+    return { ...session, email: session.email.replace(/@autovera\.demo$/, '@motospect.demo'), name: RENAMED_PEOPLE[session.name] ?? session.name }
   } catch {
     return null
   }

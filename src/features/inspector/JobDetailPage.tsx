@@ -79,7 +79,7 @@ export default function JobDetailPage() {
             <CategoryIcon icon={template.categoryIcon} className="pointer-events-none absolute -top-12 right-24 size-56 -rotate-12 text-ink/[0.05]" />
             {vehiclePicture(v.make, v.model) && <img src={vehiclePicture(v.make, v.model)!} alt={`${v.make} ${v.model}`} className="relative mb-4 h-44 w-full rounded-2xl object-cover max-sm:-mx-4 max-sm:-mt-4 max-sm:w-[calc(100%+2rem)] max-sm:max-w-none max-sm:rounded-none sm:h-56" />}
             <div className="relative flex items-start justify-between gap-3">
-              <div className="min-w-0">
+              <div className="min-w-0 max-sm:flex-1">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-pop px-2.5 py-1 text-[11px] font-extrabold text-pop-ink">
                   <CategoryIcon icon={template.categoryIcon} className="size-3.5" /> {template.categoryName}
                 </span>
@@ -93,6 +93,7 @@ export default function JobDetailPage() {
                   <Plate value={v.registration} size="lg" />
                 </div>
               </div>
+              <div className="shrink-0 max-sm:absolute max-sm:top-0 max-sm:right-0">
               {st === 'in_progress' || st === 'sent_back' ? (
                 <ProgressRing value={inspection.progress} size={76} stroke={7} tone={st === 'sent_back' ? 'danger' : 'accent'}>
                   <span className="tnum text-base font-extrabold text-ink">{inspection.progress}%</span>
@@ -100,6 +101,7 @@ export default function JobDetailPage() {
               ) : (
                 <StatusBadge status={st} audience="inspector" />
               )}
+              </div>
             </div>
             <div className="relative mt-4 grid grid-cols-3 gap-2 sm:mt-6">
               {[
@@ -107,11 +109,11 @@ export default function JobDetailPage() {
                 { icon: Settings2, label: 'Gearbox', value: capitalize(v.transmission) },
                 { icon: Gauge, label: 'Odometer', value: formatKm(v.odometer) },
               ].map((x) => (
-                <div key={x.label} className="glass min-w-0 rounded-2xl px-2 py-2.5 sm:px-3">
+                <div key={x.label} className="glass min-w-0 rounded-2xl px-1.5 py-2.5 sm:px-3">
                   <div className="flex items-center gap-1.5 text-[10px] font-bold text-chrome-muted uppercase sm:tracking-wider">
                     <x.icon className="size-3.5 shrink-0 max-sm:hidden" /> {x.label}
                   </div>
-                  <div className="tnum mt-0.5 truncate text-[13px] font-extrabold text-ink sm:text-sm">{x.value}</div>
+                  <div className="tnum mt-0.5 truncate text-[12.5px] font-extrabold text-ink sm:text-sm">{x.value}</div>
                 </div>
               ))}
             </div>
@@ -245,7 +247,7 @@ export default function JobDetailPage() {
         </div>
       </div>
 
-      <div className="safe-bottom fixed inset-x-0 bottom-[var(--dock-h,0px)] z-30 px-4 pt-3 lg:hidden">
+      <div className="safe-bottom fixed inset-x-0 bottom-[var(--dock-h,0px)] z-30 border-t border-line bg-card px-4 pt-3 after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-card lg:hidden">
         <div className="mx-auto max-w-2xl">{ctaButton}</div>
       </div>
     </div>

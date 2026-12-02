@@ -45,7 +45,7 @@ export function HeroBanner({ to, cta }: { to: string; cta: string }) {
         className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-[58%_62%] max-sm:static max-sm:h-32 max-sm:[mask-image:linear-gradient(to_top,transparent,#000_35%)] sm:w-[58%] sm:[mask-image:linear-gradient(to_right,transparent,#000_22%)]"
       />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(70%_90%_at_0%_50%,color-mix(in_srgb,var(--b-50)_95%,transparent),transparent_70%)]" />
-      <div className="flex h-full flex-col justify-center p-4 max-sm:pt-1 sm:w-[56%] sm:max-w-[500px] sm:p-9">
+      <div className="flex flex-col justify-center p-4 max-sm:pt-0 sm:h-full sm:w-[56%] sm:max-w-[500px] sm:p-9">
         <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/90 max-sm:hidden px-3 py-1.5 text-xs font-semibold text-accent shadow-card">
           <span className="size-2 rounded-full bg-accent" /> Motospect
         </span>
